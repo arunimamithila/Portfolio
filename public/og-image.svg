@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#141317"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.15"/>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#2c2a31" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <text x="80" y="260" font-family="Georgia, serif" font-style="italic" font-size="72" fill="#f2ede2">Mithila</text>
+  <text x="80" y="330" font-family="Arial, sans-serif" font-size="30" fill="#9a968b" letter-spacing="1">UI/UX Designer &amp; Creative Technologist</text>
+  <circle cx="1080" cy="90" r="8" fill="#ff4b2e"/>
+  <text x="80" y="560" font-family="Arial, sans-serif" font-size="18" letter-spacing="2" fill="#9a968b">DESIGNING DIGITAL EXPERIENCES THAT FEEL ALIVE</text>
+</svg>

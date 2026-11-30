@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/400-italic.css";
+@import "@fontsource/fraunces/500.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/400-italic.css";
+@import "@fontsource/newsreader/500.css";
+@import "@fontsource/newsreader/600.css";
+@import "@fontsource/press-start-2p/400.css";
+@import "@fontsource/archivo-black/400.css";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-graphite: #141317;
+  --color-graphite-raised: #1c1a20;
+  --color-graphite-line: #2c2a31;
+  --color-bone: #f2ede2;
+  --color-bone-dim: #9a968b;
+  --color-signal: #ff4b2e;
+  --color-signal-dim: #7a2a1c;
+
+  --breakpoint-xs: 30rem;
+}
+
+/*
+ * Two professional identities, one instrument panel of tokens.
+ * "design" (default) is the studio persona — graphite, coral, Space
+ * Grotesk/Fraunces. "research" is the academic persona — paper, ink,
+ * navy, IBM Plex Mono/Newsreader. Every component that uses the
+ * bg-graphite / text-bone / font-sans utilities re-skins automatically
+ * because those utilities are just references to these variables —
+ * nothing in the component tree needs to know which mode is active.
+ */
+:root[data-mode="research"] {
+  --font-sans: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+
+  --color-graphite: #f7f3e9;
+  --color-graphite-raised: #ffffff;
+  --color-graphite-line: #ddd4bd;
+  --color-bone: #211d16;
+  --color-bone-dim: #6b6250;
+  --color-signal: #2f4a6b;
+  --color-signal-dim: #cfd8e2;
+}
+
+:root {
+  color-scheme: dark;
+}
+:root[data-mode="research"] {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-graphite);
+  scroll-behavior: smooth;
+  transition: background-color 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--color-graphite);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Fine grain texture, kept extremely subtle */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.thin-grid {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-graphite-line) 45%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-graphite-line) 45%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 64px 64px;
+}
+
+/* Research persona's ambient texture: ruled manuscript lines instead of a
+   studio dot-grid — same structural role (quiet depth), different character. */
+.paper-rules {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-graphite-line) 70%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 100% 42px;
+}
+
+:root[data-mode="research"] .grain {
+  opacity: 0.015;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-graphite);
+}
+
+/* Visible, deliberate focus ring — never suppressed */
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Custom cursor: only enabled by CustomCursor.tsx on fine-pointer devices */
+.cursor-enabled,
+.cursor-enabled * {
+  cursor: none !important;
+}
+
+@media (pointer: coarse) {
+  .cursor-enabled,
+  .cursor-enabled * {
+    cursor: auto !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
