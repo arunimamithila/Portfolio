@@ -5,9 +5,9 @@ import { RevealText } from "../components/RevealText";
 import { MagneticButton } from "../components/MagneticButton";
 
 const LINKS = [
-  { label: "Email", href: "mailto:hello@mithila.design", icon: Mail },
-  { label: "LinkedIn", href: "https://www.linkedin.com", icon: Link2 },
-  { label: "GitHub", href: "https://www.github.com", icon: FolderGit2 },
+  { label: "Email", href: "mailto:arunimamithila@gmail.com", icon: Mail },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/mithila-arunima-4372a8232", icon: Link2 },
+  { label: "GitHub", href: "https://github.com/arunimamithila", icon: FolderGit2 },
   { label: "Dribbble", href: "https://dribbble.com/mithila-arunima", icon: Dribbble },
 ];
 

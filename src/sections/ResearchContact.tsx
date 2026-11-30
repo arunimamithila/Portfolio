@@ -22,7 +22,7 @@ export function ResearchContact() {
         </motion.h2>
 
         <a
-          href="mailto:hello@mithila.design"
+          href="mailto:arunimamithila@gmail.com"
           data-cursor="open"
           className="mt-9 inline-flex items-center gap-2 border border-signal px-6 py-3 font-sans text-sm font-medium uppercase tracking-[0.08em] text-signal transition-colors hover:bg-signal hover:text-graphite"
         >
