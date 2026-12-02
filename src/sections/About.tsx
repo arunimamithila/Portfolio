@@ -23,7 +23,7 @@ function SkillField() {
   return (
     <div
       ref={ref}
-      className="relative flex min-h-[280px] flex-wrap content-center gap-x-6 gap-y-4 sm:min-h-[340px]"
+      className="relative flex min-h-[160px] flex-wrap content-start gap-x-6 gap-y-4 sm:min-h-[180px]"
     >
       {skills.map((skill, i) => (
         <SkillWord key={skill} label={skill} index={i} containerRef={ref} enabled={isFine && !prefersReduced} />
@@ -80,12 +80,41 @@ function SkillWord({
   );
 }
 
+
+/** Portrait card: portrait, handle label and current status. */
+function ProfileCard() {
+  return (
+    <motion.figure
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="relative aspect-[5/4] w-full overflow-hidden rounded-3xl border border-graphite-line bg-graphite-raised"
+    >
+      <img
+        src="/images/about/portrait.webp"
+        alt="Portrait of Mithila Arunima"
+        loading="lazy"
+        className="absolute inset-y-0 right-0 h-full w-auto max-w-[78%] object-cover object-top [mask-image:linear-gradient(to_right,transparent,black_38%)]"
+      />
+      <div className="absolute inset-x-0 top-0 p-6">
+        <p className="font-sans text-xs tracking-[0.08em] text-bone">mithila_</p>
+        <div className="mt-4 border-t border-dotted border-bone/25" />
+      </div>
+      <figcaption className="absolute bottom-0 left-0 p-6">
+        <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-bone-dim">Currently</p>
+        <p className="mt-1 font-sans text-sm text-bone">Final-year CSE @ UIU</p>
+      </figcaption>
+    </motion.figure>
+  );
+}
+
 export function About() {
   const { switchTo } = useModeSwitch();
 
   return (
-    <section id="about" className="scroll-mt-24 border-t border-graphite-line px-6 py-24 sm:px-10 sm:py-32">
-      <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-2 lg:gap-24">
+    <section id="about" className="flex min-h-[100svh] scroll-mt-24 items-center px-6 pb-16 pt-32 sm:px-10 sm:pb-20 sm:pt-36">
+      <div className="mx-auto grid w-full max-w-6xl gap-16 lg:grid-cols-2 lg:gap-24">
         <div>
           <h2 className="font-sans text-4xl font-medium leading-[1.05] tracking-tight text-bone sm:text-5xl">
             I design.
@@ -97,7 +126,11 @@ export function About() {
             I experiment.
           </h2>
 
-          <p className="mt-8 max-w-md font-sans text-sm leading-relaxed text-bone-dim">
+          <p className="mt-8 max-w-md font-serif text-xl italic leading-snug text-bone">
+            I turn ideas into thoughtful designs, functional products, and intelligent solutions.
+          </p>
+
+          <p className="mt-6 max-w-md font-sans text-sm leading-relaxed text-bone-dim">
             I'm a final-year computer science student and product designer working
             across research, interface design and front-end engineering. Most of
             my projects start as a question about behaviour, not a screen — the
@@ -123,9 +156,12 @@ export function About() {
           </button>
         </div>
 
-        <div>
-          <p className="mb-4 font-sans text-xs uppercase tracking-[0.16em] text-bone-dim">Tools & disciplines</p>
-          <SkillField />
+        <div className="flex flex-col gap-10">
+          <ProfileCard />
+          <div>
+            <p className="mb-4 font-sans text-xs uppercase tracking-[0.16em] text-bone-dim">Tools & disciplines</p>
+            <SkillField />
+          </div>
         </div>
       </div>
     </section>

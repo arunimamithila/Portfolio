@@ -77,9 +77,10 @@ export function Navbar() {
         <Link
           to={homePath}
           data-cursor="view"
-          className="font-serif text-lg italic text-bone transition-colors hover:text-signal"
+          aria-label="Mithila — home"
+          className="flex items-center transition-opacity hover:opacity-80"
         >
-          Mithila
+          <img src="/brand/mithila-logo.png" alt="Mithila" className="nav-logo h-7 w-auto sm:h-8" />
         </Link>
 
         <ul className="hidden items-center gap-6 lg:flex">

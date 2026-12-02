@@ -161,3 +161,8 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* The logo artwork is light-on-transparent; keep it legible on the paper-coloured research mode. */
+:root[data-mode="research"] .nav-logo {
+  filter: brightness(0.2) saturate(1.3);
+}

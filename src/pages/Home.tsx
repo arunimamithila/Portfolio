@@ -1,4 +1,3 @@
-import { Hero } from "../sections/Hero";
 import { Introduction } from "../sections/Introduction";
 import { Work } from "../sections/Work";
 import { About } from "../sections/About";
@@ -11,10 +10,9 @@ import { Contact } from "../sections/Contact";
 export function Home() {
   return (
     <>
-      <Hero />
+      <About />
       <Introduction />
       <Work />
-      <About />
       <Process />
       <Experience />
       <Certificates />
